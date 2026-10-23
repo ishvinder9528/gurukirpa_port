@@ -37,7 +37,7 @@ export const CATEGORY_GROUPS = [
       { slug: 'blazers', name: 'Blazers', desc: 'Sharp, polished layers for a smart look.' },
       { slug: 'cardigans', name: 'Cardigans', desc: 'Easy, cozy knits to pair with everything.' },
       { slug: 'woollen-trousers', name: 'Woollen Trousers', desc: 'Warm trousers and Korean-style pants.' },
-      { slug: 'woollen-caps', name: 'Woollen Caps', desc: 'Snug caps to finish your winter look.' },
+    
     ],
   },
   {
