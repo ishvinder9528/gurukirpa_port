@@ -42,13 +42,35 @@ function Post({ post }) {
 export default function InstagramFeed() {
   const [state, setState] = useState({ status: 'loading', posts: [] })
 
+  // Near real-time: load on mount, re-check every 60s, and again when the visitor returns to the tab.
   useEffect(() => {
-    const ctrl = new AbortController()
-    fetch('/api/instagram', { signal: ctrl.signal })
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((data) => setState({ status: 'ok', posts: (data.posts || []).slice(0, 5) }))
-      .catch((e) => e.name !== 'AbortError' && setState({ status: 'error', posts: [] }))
-    return () => ctrl.abort()
+    let ctrl
+    const load = () => {
+      ctrl?.abort()
+      ctrl = new AbortController()
+      fetch('/api/instagram', { signal: ctrl.signal, cache: 'no-store' })
+        .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+        .then((data) => {
+          const posts = (data.posts || []).slice(0, 5)
+          // Only update state if the post list actually changed (avoids image flicker).
+          setState((prev) =>
+            prev.status === 'ok' && prev.posts.map((p) => p.id).join() === posts.map((p) => p.id).join()
+              ? prev
+              : { status: 'ok', posts },
+          )
+        })
+        // Keep showing the last good posts if a refresh fails; only show fallback on first load.
+        .catch((e) => e.name !== 'AbortError' && setState((prev) => (prev.status === 'ok' ? prev : { status: 'error', posts: [] })))
+    }
+    load()
+    const timer = setInterval(load, 60 * 1000)
+    const onVisible = () => document.visibilityState === 'visible' && load()
+    document.addEventListener('visibilitychange', onVisible)
+    return () => {
+      ctrl?.abort()
+      clearInterval(timer)
+      document.removeEventListener('visibilitychange', onVisible)
+    }
   }, [])
 
   return (
