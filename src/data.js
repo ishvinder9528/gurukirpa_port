@@ -3,8 +3,8 @@ export const SHOP = {
   tagline: 'Ladies Suits & Winter Wear',
   location: 'Noorpur',
   phones: [
-    { display: '+91-9319141313', tel: '+919319141313', wa: '919319141313' },
     { display: '+91-7302033133', tel: '+917302033133', wa: '917302033133' },
+    { display: '+91-9319141313', tel: '+919319141313', wa: '919319141313' },
   ],
   instagram: 'https://www.instagram.com/gurukirpa.13',
   maps: 'https://maps.app.goo.gl/VczbnvmLSqRMPkYNA',
