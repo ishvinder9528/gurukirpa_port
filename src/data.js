@@ -47,7 +47,6 @@ export const CATEGORY_GROUPS = [
       { slug: 'suits', name: 'Suits', tag: 'Stitched & Unstitched', desc: 'Beautiful ladies’ suits for everyday and festive wear.' },
       { slug: 'gowns', name: 'Gowns', desc: 'Graceful gowns for occasions and celebrations.' },
       { slug: 'sharara-sets', name: 'Sharara Sets', desc: 'Flowing sharara sets with an elegant finish.' },
-      { slug: 'dupattas', name: 'Dupattas', desc: 'Finishing touches to complete your suit.' },
     ],
   },
   {
