@@ -2,7 +2,7 @@ import express from 'express'
 import path from 'node:path'
 import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { getInstagramFeed } from './instagram.js'
+import instagramHandler from '../netlify/functions/instagram.js'
 
 // Minimal .env loader (no extra dependency)
 const here = path.dirname(fileURLToPath(import.meta.url))
@@ -17,10 +17,12 @@ if (existsSync(envPath)) {
 const app = express()
 const port = process.env.PORT || 3001
 
-app.get('/api/instagram', async (_req, res) => {
-  const feed = await getInstagramFeed()
+app.get('/api/instagram', async (req, res) => {
+  const response = await instagramHandler(req)
+  const payload = await response.json()
+
   res.set('Cache-Control', 'public, max-age=300, stale-while-revalidate=600')
-  res.json(feed)
+  res.status(response.status).json(payload)
 })
 
 if (process.env.NODE_ENV === 'production') {

@@ -72,7 +72,7 @@ export default function InstagramFeed() {
       document.removeEventListener('visibilitychange', onVisible)
     }
   }, [])
-
+  
   return (
     <section id="instagram" className="section section--cream">
       <div className="container">

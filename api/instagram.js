@@ -1,8 +1,9 @@
-// Vercel serverless entry (same loader as the Express server).
-import { getInstagramFeed } from '../server/instagram.js'
+import instagramHandler from '../netlify/functions/instagram.js'
 
-export default async function handler(_req, res) {
-  const feed = await getInstagramFeed()
+export default async function handler(req, res) {
+  const response = await instagramHandler(req)
+  const payload = await response.json()
+
   res.setHeader('Cache-Control', 's-maxage=1800, stale-while-revalidate=3600')
-  res.status(200).json(feed)
+  res.status(response.status).json(payload)
 }
