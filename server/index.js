@@ -3,6 +3,8 @@ import path from 'node:path'
 import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import instagramHandler from '../netlify/functions/instagram.js'
+import orderEmailsHandler from '../netlify/functions/order-emails.js'
+import sitemapHandler from '../netlify/functions/sitemap.js'
 
 // Minimal .env loader (no extra dependency)
 const here = path.dirname(fileURLToPath(import.meta.url))
@@ -25,9 +27,17 @@ app.get('/api/instagram', async (req, res) => {
   res.status(response.status).json(payload)
 })
 
+app.post('/api/order-emails', async (_req, res) => {
+  res.status((await orderEmailsHandler()).status).end()
+})
+
+app.get('/sitemap.xml', async (_req, res) => {
+  res.type('application/xml').send(await (await sitemapHandler()).text())
+})
+
 if (process.env.NODE_ENV === 'production') {
   const dist = path.join(here, '..', 'dist')
-  app.use(express.static(dist))
+  app.use(express.static(dist, { extensions: ['html'], redirect: false }))
   app.get('*', (_req, res) => res.sendFile(path.join(dist, 'index.html')))
 }
 

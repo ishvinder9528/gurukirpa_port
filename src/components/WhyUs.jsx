@@ -1,30 +1,25 @@
-import { Sparkles, Scissors, Snowflake, HeartHandshake } from 'lucide-react'
+import { Gem, MessagesSquare, Scissors, Snowflake } from 'lucide-react'
 import { WHY } from '../data.js'
 
-const ICONS = { Sparkles, Scissors, Snowflake, HeartHandshake }
+const ICONS = [Gem, Scissors, Snowflake, MessagesSquare]
 
 export default function WhyUs() {
   return (
-    <section className="section">
+    <section className="section" id="why">
       <div className="container">
-        <header className="section__head">
-          <p className="eyebrow">Why Choose Us</p>
-          <h2>Fashion You Will Love</h2>
-        </header>
-        <div className="why-grid">
-          {WHY.map((w) => {
-            const Icon = ICONS[w.icon]
+        <h2>Why shop with us</h2>
+        <ul className="why">
+          {WHY.map((w, i) => {
+            const Icon = ICONS[i]
             return (
-              <article key={w.title} className="why">
-                <span className="why__icon">
-                  <Icon size={26} strokeWidth={1.6} />
-                </span>
+              <li key={w.title}>
+                {Icon && <Icon size={28} strokeWidth={1.4} aria-hidden="true" />}
                 <h3>{w.title}</h3>
                 <p>{w.text}</p>
-              </article>
+              </li>
             )
           })}
-        </div>
+        </ul>
       </div>
     </section>
   )

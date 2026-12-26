@@ -3,34 +3,25 @@ import { SHOP, TESTIMONIALS } from '../data.js'
 
 export default function Reviews() {
   return (
-    <section className="section">
-      <div className="container reviews">
-        <header className="section__head">
-          <p className="eyebrow">
-            <Star size={16} /> Reviews
-          </p>
-          <h2>Your Experience Matters</h2>
-          <p className="muted">
-            Shopped with us? Your feedback helps other customers find us and helps us serve you better.
-          </p>
-        </header>
-
+    <section className="reviews" id="reviews">
+      <div className="container">
+        <div className="reviews__ask">
+          <h2>Bought something from us?</h2>
+          <p>A short Google review helps other customers find the shop.</p>
+          <a className="btn btn--ink" href={SHOP.review} target="_blank" rel="noopener noreferrer">
+            <Star size={18} aria-hidden="true" /> Write a Google review
+          </a>
+        </div>
         {TESTIMONIALS.length > 0 && (
           <div className="testimonials">
-            {TESTIMONIALS.map((t, i) => (
-              <blockquote key={i}>
+            {TESTIMONIALS.map((t) => (
+              <blockquote key={t.name + t.text}>
                 <p>“{t.text}”</p>
                 <footer>{t.name}</footer>
               </blockquote>
             ))}
           </div>
         )}
-
-        <div className="center">
-          <a className="btn btn--primary" href={SHOP.review} target="_blank" rel="noopener noreferrer">
-            <Star size={18} /> Write a Google Review
-          </a>
-        </div>
       </div>
     </section>
   )

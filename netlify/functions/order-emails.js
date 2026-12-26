@@ -1,0 +1,13 @@
+import { sendOrderEmails } from '../lib/orderEmails.js'
+
+// The website calls this after an order changes. It takes no input and tells the caller nothing.
+export default async function handler() {
+  try {
+    await sendOrderEmails()
+  } catch (error) {
+    console.error('[order emails]', error.message)
+  }
+  return new Response(null, { status: 204 })
+}
+
+export const config = { path: '/api/order-emails', method: 'POST' }

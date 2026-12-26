@@ -5,25 +5,19 @@ import { SHOP } from '../data.js'
 function Post({ post }) {
   const [broken, setBroken] = useState(!post.image)
   return (
-    <a
-      className="ig__post"
-      href={post.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={post.caption ? `Open Instagram post: ${post.caption}` : 'Open Instagram post'}
-    >
+    <a className="ig__post" href={post.url} target="_blank" rel="noopener noreferrer">
       {!broken ? (
         <img
           src={post.image}
-          alt={post.caption || 'GuruKirpa Collection Instagram post'}
+          alt=""
           loading="lazy"
           referrerPolicy="no-referrer"
           onError={() => setBroken(true)}
         />
       ) : (
         <div className="ig__ph">
-          <Instagram size={34} strokeWidth={1.4} />
-          <span>View on Instagram</span>
+          <span className="ig__caption">{post.caption}</span>
+          <span className="ig__open">View on Instagram</span>
         </div>
       )}
       {post.type === 'video' && (
@@ -31,10 +25,12 @@ function Post({ post }) {
           <Play size={14} fill="currentColor" />
         </span>
       )}
-      <span className="ig__hover">
-        <ExternalLink size={18} />
-        <span>{post.caption}</span>
-      </span>
+      {!broken && (
+        <span className="ig__hover">
+          <ExternalLink size={18} aria-hidden="true" />
+          <span>{post.caption || 'View on Instagram'}</span>
+        </span>
+      )}
     </a>
   )
 }
@@ -68,20 +64,21 @@ export default function InstagramFeed() {
       controller.abort()
     }
   }, [])
-  
+
+  const failed = state.status === 'error' || (state.status === 'ok' && state.posts.length === 0)
+
   return (
-    <section id="instagram" className="section section--cream">
+    <section id="instagram" className="section">
       <div className="container">
-        <header className="section__head">
-          <p className="eyebrow">
-            <Instagram size={16} /> @gurukirpa.13
-          </p>
-          <h2>Follow Our Latest Collection</h2>
-          <p className="muted">Discover our newest styles, designs, and fashion updates.</p>
-        </header>
+        <div className="section__head">
+          <h2>New in, on Instagram</h2>
+          <a className="btn btn--line" href={SHOP.instagram} target="_blank" rel="noopener noreferrer">
+            <Instagram size={18} aria-hidden="true" /> Follow @gurukirpa.13
+          </a>
+        </div>
 
         {state.status === 'loading' && (
-          <div className="ig__grid" aria-busy="true">
+          <div className="ig__grid" role="status" aria-label="Loading Instagram posts">
             {Array.from({ length: 5 }).map((_, i) => (
               <div key={i} className="ig__post ig__skeleton" />
             ))}
@@ -96,18 +93,7 @@ export default function InstagramFeed() {
           </div>
         )}
 
-        {(state.status === 'error' || (state.status === 'ok' && state.posts.length === 0)) && (
-          <div className="ig__fallback">
-            <Instagram size={36} strokeWidth={1.4} />
-            <p>Our latest posts are on Instagram. Tap below to see the newest collection.</p>
-          </div>
-        )}
-
-        <div className="center">
-          <a className="btn btn--primary" href={SHOP.instagram} target="_blank" rel="noopener noreferrer">
-            <Instagram size={18} /> Follow Us on Instagram
-          </a>
-        </div>
+        {failed && <p>We couldn’t load the posts here. You can see the newest pieces on our Instagram page.</p>}
       </div>
     </section>
   )

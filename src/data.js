@@ -1,6 +1,7 @@
 export const SHOP = {
   name: 'GuruKirpa Collection',
   tagline: 'Ladies Suits & Winter Wear',
+  url: 'https://gurukirpa.store',
   location: 'Noorpur',
   phones: [
     { display: '+91-7302033133', tel: '+917302033133', wa: '917302033133' },
@@ -17,17 +18,16 @@ export const waLink = (text, phone = SHOP.phones[0].wa) =>
   `https://wa.me/${phone}${text ? `?text=${encodeURIComponent(text)}` : ''}`
 
 export const NAV = [
-  { id: 'home', label: 'Home' },
-  { id: 'collections', label: 'Collections' },
-  { id: 'about', label: 'About Us' },
-  { id: 'instagram', label: 'Instagram' },
-  { id: 'location', label: 'Location' },
-  { id: 'contact', label: 'Contact' },
+  { to: '/', label: 'Home' },
+  { to: '/shop', label: 'Shop' },
+  { to: '/about', label: 'About Us' },
+  { to: '/contact', label: 'Contact' },
 ]
 
-// Drop a photo named <slug>.jpg (or .webp/.png via `image`) into public/images/categories/ to replace the placeholder.
+// Photos: public/images/categories/<slug>.jpg until the owner uploads their own in /admin/website.
 export const CATEGORY_GROUPS = [
   {
+    id: 'winter',
     title: 'Winter Collection',
     blurb: 'Warm, cozy and stylish pieces for the cold season.',
     items: [
@@ -37,10 +37,10 @@ export const CATEGORY_GROUPS = [
       { slug: 'blazers', name: 'Blazers', desc: 'Sharp, polished layers for a smart look.' },
       { slug: 'cardigans', name: 'Cardigans', desc: 'Easy, cozy knits to pair with everything.' },
       { slug: 'woollen-trousers', name: 'Woollen Trousers', desc: 'Warm trousers and Korean-style pants.' },
-    
     ],
   },
   {
+    id: 'ethnic',
     title: 'Ethnic Wear',
     blurb: 'Traditional elegance for festive days and special moments.',
     items: [
@@ -50,6 +50,7 @@ export const CATEGORY_GROUPS = [
     ],
   },
   {
+    id: 'western',
     title: 'Western & Contemporary',
     blurb: 'Modern, easy styles for a fresh everyday look.',
     items: [
@@ -61,10 +62,10 @@ export const CATEGORY_GROUPS = [
 ]
 
 export const WHY = [
-  { icon: 'Sparkles', title: 'Beautiful Fashion Collections', text: 'Thoughtfully selected designs for everyday wear, festivals and special moments.' },
-  { icon: 'Scissors', title: 'Stitched & Unstitched Options', text: 'Choose ready-to-wear suits or unstitched fabric to tailor your way.' },
-  { icon: 'Snowflake', title: 'Winter & Ethnic Wear', text: 'From cozy woollens to elegant ethnic styles, all under one roof.' },
-  { icon: 'HeartHandshake', title: 'Friendly Customer Service', text: 'Visit the shop, call us or message on WhatsApp. We are happy to help.' },
+  { title: 'Beautiful Fashion Collections', text: 'Thoughtfully selected designs for everyday wear, festivals and special moments.' },
+  { title: 'Stitched & Unstitched Options', text: 'Choose ready-to-wear suits or unstitched fabric to tailor your way.' },
+  { title: 'Winter & Ethnic Wear', text: 'From cozy woollens to elegant ethnic styles, all under one roof.' },
+  { title: 'Friendly Customer Service', text: 'Visit the shop, call us or message on WhatsApp. We are happy to help.' },
 ]
 
 // Add genuine customer testimonials here ONLY when supplied: { name: 'Customer name', text: '...' }
