@@ -1,5 +1,7 @@
 import { Fragment } from 'react'
 import { Navigate, useLocation } from 'react-router'
+import Celebration from '../components/Celebration.jsx'
+import HowToOrder from '../components/HowToOrder.jsx'
 import Hero from '../components/Hero.jsx'
 import Rail from '../components/Rail.jsx'
 import NewArrivals from '../components/NewArrivals.jsx'
@@ -8,6 +10,7 @@ import InstagramFeed from '../components/InstagramFeed.jsx'
 import WhyUs from '../components/WhyUs.jsx'
 import VisitShop from '../components/VisitShop.jsx'
 import Reviews from '../components/Reviews.jsx'
+import { useParty } from '../lib/party.js'
 import { useSite } from '../lib/site.js'
 import { usePageMeta } from '../lib/usePageMeta.js'
 
@@ -27,6 +30,7 @@ const PARTS = {
 
 export default function Home() {
   const { site } = useSite()
+  const party = useParty()
   const { hash } = useLocation()
   usePageMeta(
     'Ladies Suits & Winter Wear',
@@ -36,7 +40,9 @@ export default function Home() {
 
   return (
     <>
+      {party && <Celebration />}
       <Hero />
+      {party && <HowToOrder />}
       {site.sections.filter((s) => s.show).map(({ id }) => (
         <Fragment key={id}>{PARTS[id]}</Fragment>
       ))}

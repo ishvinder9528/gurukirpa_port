@@ -1,7 +1,7 @@
 # Progress
 
-**Now:** phases 1 to 5 are done, the site has a second redesign, and phase 6 is built except the final launch steps. **The store is live:** the owner pushed it to `main` on 26 Dec 2026 at 20:07. The phone layout is live too. The security changes below are committed on local `main`, not pushed yet.
-**Next:** the owner does the items below; the security changes need a push.
+**Now:** phases 1 to 5 are done and phase 6 is built except the final launch steps. **The store is live** from `main` (security changes pushed too, commit `60cd5ef`). A New Year and shop opening theme is committed on `ecommerce`, not pushed or merged into `main` yet.
+**Next:** the owner tries the theme on a phone, then it goes to `main`, before 1 January. The owner does the items below.
 **Waiting on the owner:** run `0006_security.sql` (the current version, even if an earlier one was run); run `0005_fewer_emails.sql` (without it, the delivered email is not sent); restart the local site and place a test order (Google login, emails, admin steps); say if the alert test email arrived; confirm the ₹1 delivery charge for Uttar Pradesh is only for testing; copy the four new settings from `.env` to Netlify; replace the old Google client secret in `.env` too; say whether the first ₹1 order was deleted on purpose; real products, then `remove-test-products.sql`.
 
 | Phase | Status |
@@ -19,13 +19,22 @@
 - 26 Dec 2026: everything must be free; the owner has only the domain.
 - 26 Dec 2026: payment first only, no COD. All-India delivery, charges by location. Google ads removed. Current photos are demo.
 - 26 Dec 2026: keep the site private until ordering works.
-- 26 Dec 2026: the owner didn't like the first two looks. Current look: light, photo-led, arches.
+- 26 Dec 2026: the owner didn't like the first two looks. A silk, clothes rail and price tag design was also rejected and reverted. Current look: New Year and shop opening theme (midnight blue and gold).
 - 26 Dec 2026: anyone can browse; ordering needs a Google login.
 - 26 Dec 2026: emails only for a new order (owner and customer) and for delivered (customer).
 - 26 Dec 2026: no authenticator app or two-step code for the admin login.
 - 26 Dec 2026: Meta's own Instagram token is parked. Use Behold instead (chosen after the owner asked for another free way).
 
 ## Log (newest first)
+
+### 26 Dec 2026: New Year and shop opening theme
+- The owner rejected the silk and phulkari design (never committed) and asked for a New Year and website launch theme
+- Home opens with a night sky: fireworks, a large 2027 filled with the shop's photos, a countdown to midnight (India time) and a ribbon the visitor can cut. Then the banners, then "Our shop is now online" with three ordering steps. Fairy lights at the top of every page
+- Header, phone bar and footer are midnight blue with gold; categories are round; collections have a gold frame
+- The countdown goes away at midnight; the festive parts go away on 1 Feb 2027, or when the owner switches them off in Admin > Website. No SQL needed
+- No offer or discount is claimed anywhere
+- Fixed: a page opened by its address could start scrolled down to where the last page was
+- 68 tests and the build pass; all browser test sets pass, plus midnight, 1 February and the switch with a changed clock. Not tested on a real phone
 
 ### 26 Dec 2026: full scan and stronger security
 - Checked from outside: visitors can't read orders, admins or the photo list; no secret files exposed. No working secrets in git history (one old Instagram token is there, already dead)

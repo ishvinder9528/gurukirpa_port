@@ -35,7 +35,8 @@ Recent Instagram posts also mention woollen Korean pants, woollen tops, Karachi-
 
 - Idea: light and quiet so the clothes carry the colour. Main photos sit in a cusped Mughal arch (`--arch` mask, `.arch`, gold frame `.jharokha`)
 - Colours (CSS variables in `src/styles.css`): rani pink `--rani` `#b5124f` for actions only, pale blush `--mist` `#fbf3f5`, ink `--ink` `#2b1420`, soft text `--soft` `#6d5662`, gold line `--zari` `#c9a063` (never for text on white), footer `--wine` `#3b0f24`, WhatsApp green `--green` `#1f7a4d`
-- Fonts: Marcellus (headings), Anek Latin (everything else), served from this site (fontsource packages)
+- Look: New Year's Eve (midnight blue, champagne gold, white; rani pink for actions). The festive parts (`Celebration.jsx`, `Countdown.jsx`, `HowToOrder.jsx`, the lights in `Layout.jsx`) end by themselves on 1 Feb 2027 (`src/lib/party.js`) and have a switch in Admin > Website > Banners and photos (`party` in the site content). The colours stay
+- Fonts: Unbounded (only the 2027 digits, countdown and step numbers), Marcellus (headings), Anek Latin (everything else), served from this site (fontsource packages)
 - 12px corners, pill buttons, no shadows, spacing in 4px steps, headings in sentence case
 - Buttons: `.btn` plus `--rani` (main), `--line`, `--ink`, `--whatsapp`
 - Mobile first; breakpoints at 640 and 900px. Reduced motion turns all animation off
@@ -83,7 +84,10 @@ Recent Instagram posts also mention woollen Korean pants, woollen tops, Karachi-
 | `src/styles.css` | All styles |
 | `src/components/Layout.jsx` | Navbar, footer, scroll position, focus, structured data |
 | `src/components/ErrorPage.jsx` | Shown if a page fails to load |
-| `src/components/Hero.jsx`, `Rail.jsx` | Home banners; categories in arches |
+| `src/components/Hero.jsx`, `Rail.jsx` | Home banners; round category photos |
+| `src/components/Celebration.jsx`, `Countdown.jsx` | New Year opener: fireworks, 2027 filled with shop photos, countdown, ribbon to cut |
+| `src/components/HowToOrder.jsx` | "Our shop is now online": three ordering steps, shown with the New Year theme |
+| `src/lib/party.js`, `fireworks.js` | Theme dates and countdown; fireworks on a canvas |
 | `src/components/SitePhoto.jsx`, `OwnerPhoto.jsx` | Any photo the owner can change |
 | `src/lib/auth.js` | `useUser()`, Google sign-in, sign-out, `userRpc()` for calls that need a login |
 | `src/lib/supabase.js` | Supabase client shared by login and admin; loaded only when needed |

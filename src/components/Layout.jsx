@@ -5,6 +5,7 @@ import CartPanel from './CartPanel.jsx'
 import Footer from './Footer.jsx'
 import TabBar from './TabBar.jsx'
 import { SHOP } from '../data.js'
+import { useParty } from '../lib/party.js'
 import { useSite } from '../lib/site.js'
 
 // Structured data uses only verified details (name, phones, links, map coordinates).
@@ -23,6 +24,7 @@ const jsonLd = {
 export default function Layout() {
   const { pathname } = useLocation()
   const { site } = useSite()
+  const party = useParty()
   const tabs = !/^\/(product|checkout|order)/.test(pathname) // those pages have their own main button
   const loading = useNavigation().state === 'loading'
   const main = useRef(null)
@@ -52,12 +54,14 @@ export default function Layout() {
       {site.announcement && <aside className="announcement" aria-label="Announcement">{site.announcement}</aside>}
       <Navbar />
       <main id="main" ref={main} tabIndex={-1}>
+        {party && <span className="lights" aria-hidden="true" />}
         <Outlet />
       </main>
       <Footer />
       {tabs && <TabBar />}
       <CartPanel />
-      <ScrollRestoration />
+      {/* Every full page load has the key 'default', so another page's scroll position would be used. */}
+      <ScrollRestoration getKey={(l) => (l.key === 'default' ? l.pathname : l.key)} />
     </>
   )
 }

@@ -236,6 +236,13 @@ function HomeFields({ draft, set, setShow, links }) {
   const edit = (key, change) => set((old) => ({ slides: old.slides.map((s) => (s.key === key ? { ...s, ...change } : s)) }))
   return (
     <>
+      <section className="card" onFocus={() => setShow({ id: 'new-year' })}>
+        <h2>New Year and shop opening</h2>
+        <p className="hint">Fireworks, the countdown, the ribbon, the lights and “Our shop is now online”. They go away by themselves on 1 February 2027.</p>
+        <label className="tick">
+          <input type="checkbox" checked={draft.party} onChange={(e) => set({ party: e.target.checked })} /> Show the New Year theme
+        </label>
+      </section>
       <section className="card">
         <h2>Banners</h2>
         <p className="hint">The big photos at the top of the home page. The first one is seen most.</p>

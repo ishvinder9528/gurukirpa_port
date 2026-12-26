@@ -6,9 +6,10 @@ export const isPreview = window.parent !== window && new URLSearchParams(window.
 
 // scrollIntoView would also move the admin page around the frame.
 function scrollToPart(id) {
-  const part = document.getElementById(id)
+  // The banners come after the New Year part.
+  const part = (id === 'main' && document.querySelector('.hero')) || document.getElementById(id)
   const header = document.querySelector('.nav')?.offsetHeight ?? 0
-  if (part) window.scrollTo(0, id === 'main' ? 0 : part.getBoundingClientRect().top + window.scrollY - header)
+  if (part) window.scrollTo(0, part.id === 'main' ? 0 : part.getBoundingClientRect().top + window.scrollY - header)
 }
 
 // On phones the categories are a sideways list: bring the one being edited into view.

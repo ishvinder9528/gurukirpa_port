@@ -7,7 +7,17 @@ import Home from './pages/Home.jsx'
 import { isPreview, startPreview } from './lib/preview.js'
 import '@fontsource-variable/anek-latin/index.css'
 import '@fontsource/marcellus/index.css'
+import '@fontsource/unbounded/latin-800.css'
 import './styles.css'
+
+// A page opened fresh starts at the top. Reload and Back keep their place.
+if (performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+  try {
+    sessionStorage.removeItem('react-router-scroll-positions')
+  } catch {
+    // Storage is blocked; nothing was remembered.
+  }
+}
 
 // Pages other than Home are downloaded only when they are opened.
 const page = (load) => async () => ({ Component: (await load()).default })

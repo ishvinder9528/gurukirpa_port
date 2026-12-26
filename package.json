@@ -15,6 +15,7 @@
   "dependencies": {
     "@fontsource-variable/anek-latin": "^6.0.0",
     "@fontsource/marcellus": "^6.0.0",
+    "@fontsource/unbounded": "^6.0.0",
     "@netlify/blobs": "^11.1.15",
     "@paper-design/shaders-react": "^0.0.84",
     "@supabase/supabase-js": "^2.121.0",

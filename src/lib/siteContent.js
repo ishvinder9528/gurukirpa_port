@@ -18,6 +18,7 @@ export const SECTIONS = {
 
 export const DEFAULT_SITE = {
   announcement: '',
+  party: true,
   slides: [
     {
       image: demo('woollen-suits'),
@@ -59,6 +60,7 @@ export function cleanSite(raw) {
     .map((s) => ({ image: image(s.image, d.slides[0].image), title: text(s.title, 80), text: text(s.text, 200), link: link(s.link) }))
   return {
     announcement: text(r.announcement, 120),
+    party: r.party !== false,
     slides: slides.length ? slides : d.slides,
     collections: Object.fromEntries(Object.entries(d.collections).map(([id, photo]) => [id, image(r.collections?.[id], photo)])),
     sections: sections(r.sections),

@@ -109,3 +109,8 @@ test('every page in the app is allowed on Netlify, and the fonts and rules stay 
   for (const p of paths) assert.match(toml, new RegExp(`from = "/${p}(/\\*)?"\\n  to = "/index.html"\\n  status = 200`), p)
   assert.doesNotMatch(toml, /googleapis|gstatic/)
 })
+
+test('the New Year theme is on until the owner switches it off', () => {
+  assert.equal(cleanSite({}).party, true)
+  assert.equal(cleanSite({ party: false }).party, false)
+})
