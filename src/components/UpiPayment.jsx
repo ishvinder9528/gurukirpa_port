@@ -1,22 +1,10 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { Copy } from 'lucide-react'
-import { encode } from 'uqr'
 import Field from './Field.jsx'
+import QrCode from './QrCode.jsx'
 import { rpc } from '../lib/api.js'
 import { formatPrice } from '../lib/catalogue.js'
 import { messageFor, upiLink } from '../lib/order.js'
-
-function QrCode({ text }) {
-  const { size, path } = useMemo(() => {
-    const { size, data } = encode(text, { ecc: 'M', border: 2 })
-    return { size, path: data.map((row, y) => row.map((on, x) => (on ? `M${x} ${y}h1v1h-1z` : '')).join('')).join('') }
-  }, [text])
-  return (
-    <svg className="qr" viewBox={`0 0 ${size} ${size}`} role="img" aria-label="QR code to pay with any UPI app" shapeRendering="crispEdges">
-      <path d={path} />
-    </svg>
-  )
-}
 
 export default function UpiPayment({ order, phone, onPaid }) {
   const [reference, setReference] = useState('')
@@ -56,7 +44,7 @@ export default function UpiPayment({ order, phone, onPaid }) {
         <a className="btn btn--rani pay__app" href={link}>Open my UPI app</a>
         <p className="hint pay__app">If your app doesn’t open or refuses, copy the UPI ID and pay {formatPrice(order.total)} from the app.</p>
         <p>Scan this with any UPI app, or pay to the UPI ID below.</p>
-        <QrCode text={link} />
+        <QrCode text={link} label="QR code to pay with any UPI app" />
         <p className="pay__id">
           <strong>{order.upi_id}</strong>
           <button className="link-btn" onClick={copy}>

@@ -66,7 +66,7 @@ const MESSAGES = {
   LOGIN_FAILED: 'Google sign-in didn’t finish. Please try again.',
   NETWORK: 'We couldn’t reach the shop. Check your connection and try again. You won’t be charged or ordered twice.',
   PAYMENTS_NOT_READY: 'Online payment isn’t open yet. Please order on WhatsApp for now.',
-  TOO_MANY_ORDERS: 'You already have unpaid orders waiting. Pay for one of those first, or message us on WhatsApp.',
+  TOO_MANY_ORDERS: 'You already have several orders waiting. Pay for those first, or message us on WhatsApp.',
   TOO_MANY_TRIES: 'Too many tries. Please wait an hour, or message us on WhatsApp.',
   ITEM_UNAVAILABLE: 'Something in your cart is no longer available. Please check your cart.',
   OUT_OF_STOCK: 'Something in your cart just sold out. Please check your cart.',

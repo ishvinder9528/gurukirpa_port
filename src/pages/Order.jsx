@@ -75,24 +75,28 @@ function OrderStatus({ number, phone }) {
     )
 
   const unpaid = order.status === 'pending_payment' && order.payment_status === 'unpaid'
+  const contact = (
+    <div className="actions order-contact">
+      <a className={`btn ${unpaid ? 'btn--line' : 'btn--whatsapp'}`} href={waLink(orderMessage(order))} target="_blank" rel="noopener noreferrer">
+        <MessageCircle size={18} aria-hidden="true" /> {order.payment_status === 'submitted' ? 'Tell us on WhatsApp' : 'Message us about this order'}
+      </a>
+      <button className="btn btn--line" onClick={load}>
+        <RefreshCw size={18} aria-hidden="true" /> Refresh
+      </button>
+    </div>
+  )
   return (
     <>
       <h1>{heading(order, justPlaced)}</h1>
       <p className="lead order-number">Order {order.number}</p>
       <p className="order-note">{explain(order)}</p>
-      <div className="actions">
-        <a className={`btn ${unpaid ? 'btn--line' : 'btn--whatsapp'}`} href={waLink(orderMessage(order))} target="_blank" rel="noopener noreferrer">
-          <MessageCircle size={18} aria-hidden="true" /> {order.payment_status === 'submitted' ? 'Tell us on WhatsApp' : 'Message us about this order'}
-        </a>
-        <button className="btn btn--line" onClick={load}>
-          <RefreshCw size={18} aria-hidden="true" /> Refresh
-        </button>
-      </div>
+      {!unpaid && contact}
       {problem && <p className="field__error" role="alert">{problem}</p>}
 
       <div className="order">
         <div>
           {unpaid && <UpiPayment order={order} phone={phone} onPaid={setOrder} />}
+          {unpaid && contact}
           {order.status !== 'cancelled' && !unpaid && (
             <ol className="steps">
               {orderSteps(order).map((s) => (

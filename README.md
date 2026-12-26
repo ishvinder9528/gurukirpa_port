@@ -28,6 +28,10 @@ The owner gets one for each new order. Other steps send no email. The texts and 
 
 Free limits: 100 emails a day, 3,000 a month. Emails that fail are tried again every hour for 20 hours.
 
+## Security
+
+Run `supabase/migrations/0006_security.sql` in the Supabase SQL Editor. The admin login is email and password only, so use a long password that you use nowhere else.
+
 ## Instagram feed
 
 Easiest way, no Meta app or token:

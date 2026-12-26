@@ -1,8 +1,8 @@
 # Progress
 
-**Now:** phases 1 to 5 are done, the site has a second redesign, and phase 6 is built except the final launch steps. **The store is live:** the owner pushed it to `main` on 26 Dec 2026 at 20:07. The phone layout commit is on local `main` and not pushed yet.
-**Next:** the owner fixes the items below, then approves going live.
-**Waiting on the owner:** run `0005_fewer_emails.sql` (without it, the delivered email is not sent); restart the local site and place a test order (Google login, emails, admin steps); say if the alert test email arrived; confirm the ₹1 delivery charge for Uttar Pradesh is only for testing; copy the four new settings from `.env` to Netlify; replace the old Google client secret in `.env` too; say whether the first ₹1 order was deleted on purpose; real products, then `remove-test-products.sql`.
+**Now:** phases 1 to 5 are done, the site has a second redesign, and phase 6 is built except the final launch steps. **The store is live:** the owner pushed it to `main` on 26 Dec 2026 at 20:07. The phone layout is live too. The security changes below are committed on local `main`, not pushed yet.
+**Next:** the owner does the items below; the security changes need a push.
+**Waiting on the owner:** run `0006_security.sql` (the current version, even if an earlier one was run); run `0005_fewer_emails.sql` (without it, the delivered email is not sent); restart the local site and place a test order (Google login, emails, admin steps); say if the alert test email arrived; confirm the ₹1 delivery charge for Uttar Pradesh is only for testing; copy the four new settings from `.env` to Netlify; replace the old Google client secret in `.env` too; say whether the first ₹1 order was deleted on purpose; real products, then `remove-test-products.sql`.
 
 | Phase | Status |
 |---|---|
@@ -22,9 +22,20 @@
 - 26 Dec 2026: the owner didn't like the first two looks. Current look: light, photo-led, arches.
 - 26 Dec 2026: anyone can browse; ordering needs a Google login.
 - 26 Dec 2026: emails only for a new order (owner and customer) and for delivered (customer).
+- 26 Dec 2026: no authenticator app or two-step code for the admin login.
 - 26 Dec 2026: Meta's own Instagram token is parked. Use Behold instead (chosen after the owner asked for another free way).
 
 ## Log (newest first)
+
+### 26 Dec 2026: full scan and stronger security
+- Checked from outside: visitors can't read orders, admins or the photo list; no secret files exposed. No working secrets in git history (one old Instagram token is there, already dead)
+- Two-step admin login with an authenticator app was built, then removed the same day: the owner doesn't want it. Don't add it again
+- Orders: need a Google login (an email-only account could order before); at most 6 waiting and 15 a day per person, so made-up payment references can't hold all the stock; the attempt limits can't be dodged with a forged address header
+- Server: `/api/order-emails` allows 10 calls a minute per visitor; unknown addresses now answer 404 instead of 200; two more security headers
+- Vite updated from 5 to 7 (one critical and one moderate problem, in the tool used on the owner's computer); npm audit is clean
+- Fonts are served from this site instead of Google; the logo went from 88 KB to 6 KB
+- Fixed: the backup left out the website text; the phone bar covered the payment QR code, and payment now comes first on the order page
+- 67 tests and the build pass; 6 browser test sets pass. Not tested: 0006 on the real Supabase, the Netlify rules and call limit
 
 ### 26 Dec 2026: the store went live
 - The owner merged `ecommerce` into `main` and pushed. gurukirpa.store shows the store, and `/api/instagram` there uses Behold

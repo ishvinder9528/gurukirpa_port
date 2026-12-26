@@ -35,7 +35,7 @@ Recent Instagram posts also mention woollen Korean pants, woollen tops, Karachi-
 
 - Idea: light and quiet so the clothes carry the colour. Main photos sit in a cusped Mughal arch (`--arch` mask, `.arch`, gold frame `.jharokha`)
 - Colours (CSS variables in `src/styles.css`): rani pink `--rani` `#b5124f` for actions only, pale blush `--mist` `#fbf3f5`, ink `--ink` `#2b1420`, soft text `--soft` `#6d5662`, gold line `--zari` `#c9a063` (never for text on white), footer `--wine` `#3b0f24`, WhatsApp green `--green` `#1f7a4d`
-- Fonts: Marcellus (headings), Anek Latin (everything else), from Google Fonts
+- Fonts: Marcellus (headings), Anek Latin (everything else), served from this site (fontsource packages)
 - 12px corners, pill buttons, no shadows, spacing in 4px steps, headings in sentence case
 - Buttons: `.btn` plus `--rani` (main), `--line`, `--ink`, `--whatsapp`
 - Mobile first; breakpoints at 640 and 900px. Reduced motion turns all animation off
@@ -43,7 +43,7 @@ Recent Instagram posts also mention woollen Korean pants, woollen tops, Karachi-
 
 ## Stack and hosting
 
-- React 18, Vite 5, React Router 7, plain JavaScript and one CSS file. Products come from Supabase over plain `fetch`; so do the categories
+- React 18, Vite 7, React Router 7, plain JavaScript and one CSS file. Products come from Supabase over plain `fetch`; so do the categories
 - `lucide-react` icons. `@paper-design/shaders-react` is installed (the owner asked for it) but not used now
 - Live on Netlify, DNS on Netlify's name servers. `netlify.toml` holds build, redirect and header settings
 - `npm run dev` (site 5173, API 3001), `npm run build`, `npm test` (Node's built-in test runner; PGlite runs a local Postgres for the database tests)
@@ -121,6 +121,7 @@ Recent Instagram posts also mention woollen Korean pants, woollen tops, Karachi-
 | `src/admin/VariantRows.jsx`, `PhotoPicker.jsx`, `Zones.jsx` | Parts of the product and settings pages |
 | `netlify/functions/instagram.js` | `/api/instagram`: 5 latest posts from Behold, or Instagram directly, or saved links if that fails. Behold answers are kept 6 hours (free limit: 1,200 requests a month) |
 | `netlify/functions/order-emails.js`, `netlify/lib/orderEmails.js` | `POST /api/order-emails`: sends the emails that are due; the three emails (new order to the owner; ordered and delivered to the customer) (tested in `tests/orderEmails.test.js`) |
+| `src/components/QrCode.jsx` | QR code for UPI payment |
 | `src/components/TabBar.jsx`, `BuyBar.jsx` | Phones only: shortcuts, and price with Add to cart, at the bottom of the screen |
 | `src/components/BuyingFacts.jsx` | Delivery, pickup and payment lines on product pages, from the settings |
 | `src/lib/orderEmails.js` | Calls it after an order or an admin step |
@@ -130,7 +131,7 @@ Recent Instagram posts also mention woollen Korean pants, woollen tops, Karachi-
 | `netlify/edge-functions/shop-pages.js`, `netlify/lib/meta.js` | Product and category names and photos for shared links; 404 for missing or hidden ones |
 | `scripts/pages.js` | After the build: a page file with its own title for each fixed page |
 | `src/lib/supabaseConfig.js` | Supabase address and publishable key (both public by design) |
-| `supabase/migrations/0001_shop.sql`, `0002_site_content.sql`, `0003_customer_login.sql`, `0004_order_emails.sql`, `0005_fewer_emails.sql` | The database; website content; customer login; list of emails due; which steps send an email |
+| `supabase/migrations/0001_shop.sql`, `0002_site_content.sql`, `0003_customer_login.sql`, `0004_order_emails.sql`, `0005_fewer_emails.sql`, `0006_security.sql` | The database; website content; customer login; list of emails due; which steps send an email; order limits |
 | `supabase/testing/` | SQL to add and remove test products. Remove them before launch |
 | `tests/site.test.js` | Website content, link previews, sitemap |
 | `tests/database.test.js` | Order, stock and access tests |

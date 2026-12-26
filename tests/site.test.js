@@ -99,3 +99,13 @@ test('category links show the category', async () => {
   globalThis.fetch = async () => Response.json([])
   assert.equal((await visit()).status, 404)
 })
+
+test('every page in the app is allowed on Netlify, and the fonts and rules stay on this site', () => {
+  const toml = readFileSync(new URL('../netlify.toml', import.meta.url), 'utf8')
+  const app = readFileSync(new URL('../src/main.jsx', import.meta.url), 'utf8')
+  const files = ['about', 'contact', 'policies']
+  const paths = [...app.matchAll(/path: '(\w+)/g)].map((m) => m[1]).filter((p) => !files.includes(p) && !['orders', 'products', 'website', 'settings'].includes(p))
+  assert.ok(paths.length > 7)
+  for (const p of paths) assert.match(toml, new RegExp(`from = "/${p}(/\\*)?"\\n  to = "/index.html"\\n  status = 200`), p)
+  assert.doesNotMatch(toml, /googleapis|gstatic/)
+})

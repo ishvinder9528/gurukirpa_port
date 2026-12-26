@@ -54,7 +54,7 @@ export const loadWaiting = () =>
 export const loadAllProducts = () =>
   run(db.from('products').select('*,product_images(*),product_variants(*)').order('created_at', { ascending: false }))
 
-const TABLES = ['categories', 'products', 'product_images', 'product_variants', 'delivery_zones', 'settings', 'orders', 'order_items']
+const TABLES = ['categories', 'products', 'product_images', 'product_variants', 'delivery_zones', 'settings', 'site_content', 'orders', 'order_items']
 const PAGE = 1000
 export async function loadEverything() {
   const backup = { made_at: new Date().toISOString() }

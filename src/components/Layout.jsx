@@ -23,7 +23,7 @@ const jsonLd = {
 export default function Layout() {
   const { pathname } = useLocation()
   const { site } = useSite()
-  const tabs = !/^\/(product|checkout)/.test(pathname) // those pages have their own main button
+  const tabs = !/^\/(product|checkout|order)/.test(pathname) // those pages have their own main button
   const loading = useNavigation().state === 'loading'
   const main = useRef(null)
   const lastPath = useRef(pathname)

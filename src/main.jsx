@@ -5,6 +5,8 @@ import Layout from './components/Layout.jsx'
 import ErrorPage from './components/ErrorPage.jsx'
 import Home from './pages/Home.jsx'
 import { isPreview, startPreview } from './lib/preview.js'
+import '@fontsource-variable/anek-latin/index.css'
+import '@fontsource/marcellus/index.css'
 import './styles.css'
 
 // Pages other than Home are downloaded only when they are opened.

@@ -10,10 +10,10 @@ const STRANGER = randomUUID()
 const BUYER = randomUUID()
 let db, small, large, hidden, unpriced
 
-const as = async (role, sql, params = [], { user = '', ip = '1.1.1.1' } = {}) => {
+const as = async (role, sql, params = [], { user = '', ip = '1.1.1.1', headers = {} } = {}) => {
   await db.query(`select set_config('request.jwt.sub', $1, false), set_config('request.headers', $2, false)`, [
     user,
-    JSON.stringify({ 'x-forwarded-for': `${ip}, 10.0.0.1` }),
+    JSON.stringify({ 'x-forwarded-for': `${ip}, 10.0.0.1`, ...headers }),
   ])
   await db.exec(`set role ${role}`)
   try {
@@ -41,6 +41,7 @@ before(async () => {
     create schema auth; create schema storage;
     grant usage on schema auth, storage, public to anon, authenticated;
     create table auth.users (id uuid primary key, email text);
+    create table auth.identities (user_id uuid, provider text);
     create function auth.uid() returns uuid language sql stable as
       $$ select nullif(current_setting('request.jwt.sub', true), '')::uuid $$;
     create table storage.buckets (id text primary key, name text, public boolean, file_size_limit bigint, allowed_mime_types text[]);
@@ -57,9 +58,11 @@ before(async () => {
   await db.exec(readFileSync(new URL('../supabase/migrations/0003_customer_login.sql', import.meta.url), 'utf8'))
   for (let i = 0; i < 2; i++) await db.exec(readFileSync(new URL('../supabase/migrations/0004_order_emails.sql', import.meta.url), 'utf8'))
   for (let i = 0; i < 2; i++) await db.exec(readFileSync(new URL('../supabase/migrations/0005_fewer_emails.sql', import.meta.url), 'utf8'))
+  for (let i = 0; i < 2; i++) await db.exec(readFileSync(new URL('../supabase/migrations/0006_security.sql', import.meta.url), 'utf8'))
   await db.exec('grant usage on schema public to service_role')
   await db.query("insert into auth.users values ($1, null), ($2, null), ($3, 'buyer@test.local')", [ADMIN, STRANGER, BUYER])
   await db.query('insert into admins values ($1)', [ADMIN])
+  await db.query("insert into auth.identities values ($1, 'google'), ($2, 'google'), ($3, 'email')", [BUYER, STRANGER, ADMIN])
 })
 after(() => db.close())
 
@@ -321,4 +324,36 @@ test('only the server can read or finish order emails', async () => {
     await assert.rejects(as(role, 'select finish_order_email(1)', [], { user: ADMIN }), /permission denied/)
     await assert.rejects(as(role, 'select * from private.order_emails', [], { user: ADMIN }), /permission denied/)
   }
+})
+
+test('only Google logins can order; the admin may too', async () => {
+  const mailOnly = randomUUID()
+  await db.query("insert into auth.users values ($1, 'mail@test.local')", [mailOnly])
+  await db.query("insert into auth.identities values ($1, 'email')", [mailOnly])
+  await assert.rejects(order({ total: 1080, user: mailOnly }), /LOGIN_REQUIRED/)
+  assert.ok((await order({ total: 1080, user: ADMIN })).number)
+})
+
+test('made-up payment references do not allow endless orders', async () => {
+  const items = [{ variant_id: large, quantity: 1 }]
+  await db.exec('update product_variants set stock = 100')
+  const next = (n) => order({ items, total: 1080, customer: { phone: `90000000${10 + n}` }, ip: `4.4.4.${n}` })
+  for (let i = 0; i < 6; i++) {
+    await next(i)
+    await db.exec("update orders set payment_status = 'submitted'")
+  }
+  await assert.rejects(next(6), /TOO_MANY_ORDERS/)
+  await db.exec("update orders set status = 'confirmed'")
+  for (let i = 6; i < 15; i++) {
+    await next(i)
+    await db.exec("update orders set status = 'confirmed'")
+  }
+  await assert.rejects(next(15), /TOO_MANY_ORDERS/, 'no more than 15 a day')
+})
+
+test('changing the x-forwarded-for header does not reset the attempt limit', async () => {
+  const track = async (n) =>
+    (await as('anon', "select track_order($1, '9876543210') as o", [`GK${n}`], { ip: `5.5.5.${n}`, headers: { 'cf-connecting-ip': '6.6.6.6' } }))[0].o
+  for (let i = 0; i < 60; i++) assert.equal(await track(i), null)
+  assert.equal((await track(60)).error, 'TOO_MANY_TRIES')
 })
