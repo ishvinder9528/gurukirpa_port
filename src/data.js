@@ -17,6 +17,8 @@ export const SHOP = {
 export const waLink = (text, phone = SHOP.phones[0].wa) =>
   `https://wa.me/${phone}${text ? `?text=${encodeURIComponent(text)}` : ''}`
 
+export const WHATSAPP = waLink('Hello GuruKirpa Collection, I would like to enquire.')
+
 export const NAV = [
   { to: '/', label: 'Home' },
   { to: '/shop', label: 'Shop' },

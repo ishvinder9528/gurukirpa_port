@@ -3,6 +3,7 @@ import { Outlet, ScrollRestoration, useLocation, useNavigation } from 'react-rou
 import Navbar from './Navbar.jsx'
 import CartPanel from './CartPanel.jsx'
 import Footer from './Footer.jsx'
+import TabBar from './TabBar.jsx'
 import { SHOP } from '../data.js'
 import { useSite } from '../lib/site.js'
 
@@ -22,6 +23,7 @@ const jsonLd = {
 export default function Layout() {
   const { pathname } = useLocation()
   const { site } = useSite()
+  const tabs = !/^\/(product|checkout)/.test(pathname) // those pages have their own main button
   const loading = useNavigation().state === 'loading'
   const main = useRef(null)
   const lastPath = useRef(pathname)
@@ -53,6 +55,7 @@ export default function Layout() {
         <Outlet />
       </main>
       <Footer />
+      {tabs && <TabBar />}
       <CartPanel />
       <ScrollRestoration />
     </>

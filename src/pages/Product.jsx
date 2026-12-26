@@ -1,6 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { MessageCircle, Share2, ShoppingBag } from 'lucide-react'
+import BuyBar from '../components/BuyBar.jsx'
+import BuyingFacts from '../components/BuyingFacts.jsx'
 import Gallery from '../components/Gallery.jsx'
 import Price from '../components/Price.jsx'
 import { LoadError, ProductGrid } from '../components/ProductGrid.jsx'
@@ -81,6 +83,7 @@ function ProductView({ product, products }) {
   const [size, setSize] = useState(new Set(variants.map((v) => v.size)).size === 1 ? first.size : null)
   const [copied, setCopied] = useState(false)
   const [missed, setMissed] = useState(false)
+  const mainButton = useRef(null)
 
   const category = useCategories().categories.find((c) => c.slug === product.category_slug)
   const url = `${SHOP.url}/product/${product.slug}`
@@ -155,7 +158,7 @@ function ProductView({ product, products }) {
 
             <div className="actions">
               {canBuy && (
-                <button className="btn btn--rani" onClick={add} disabled={variant?.stock === 0}>
+                <button ref={mainButton} className="btn btn--rani" onClick={add} disabled={variant?.stock === 0}>
                   <ShoppingBag size={18} aria-hidden="true" /> Add to cart
                 </button>
               )}
@@ -169,6 +172,7 @@ function ProductView({ product, products }) {
               <span role="status" className="copied">{copied && 'Link copied'}</span>
             </div>
 
+            {canBuy && <BuyingFacts />}
             {product.description && <p className="product__description">{product.description}</p>}
             {(product.fabric || product.stitching) && (
               <dl className="facts">
@@ -186,6 +190,7 @@ function ProductView({ product, products }) {
           </>
         )}
       </div>
+      {canBuy && <BuyBar product={product} button={mainButton} onAdd={add} disabled={variant?.stock === 0} />}
     </section>
   )
 }

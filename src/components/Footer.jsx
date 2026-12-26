@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import Logo from './Logo.jsx'
-import { NAV, SHOP } from '../data.js'
+import { SHOP } from '../data.js'
 import { POLICIES } from '../lib/policies.js'
 import { useCategories, useSite } from '../lib/site.js'
 
@@ -12,6 +12,8 @@ export default function Footer() {
   const policies = Object.keys(POLICIES)
     .filter((name) => name !== 'returns' || site.policies.returns.trim())
     .map((name) => ({ to: `/policies/${name}`, label: POLICIES[name].title }))
+  const legal = ['/policies/privacy', '/policies/terms']
+  const help = [{ to: '/track', label: 'Track your order' }, ...policies.filter((p) => !legal.includes(p.to)), { to: '/about', label: 'About Us' }, { to: '/contact', label: 'Contact' }]
   return (
     <footer className="footer">
       <div className="container">
@@ -23,6 +25,7 @@ export default function Footer() {
           <div>
             <h2>Shop</h2>
             <ul>
+              <li><Link to="/shop" viewTransition>The whole shop</Link></li>
               {groups.map((g) => (
                 <li key={g.id}>
                   <Link to={`/shop?group=${g.id}`} viewTransition>{g.title}</Link>
@@ -31,9 +34,9 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h2>GuruKirpa</h2>
+            <h2>Help</h2>
             <ul>
-              {[...NAV, { to: '/track', label: 'Track your order' }, ...policies].map((n) => (
+              {help.map((n) => (
                 <li key={n.to}>
                   <Link to={n.to} viewTransition>{n.label}</Link>
                 </li>
@@ -54,7 +57,14 @@ export default function Footer() {
             </ul>
           </div>
         </div>
-        <p className="footer__bar">© {new Date().getFullYear()} GuruKirpa Collection</p>
+        <div className="footer__bar">
+          <p>© {new Date().getFullYear()} GuruKirpa Collection</p>
+          <ul>
+            {policies.filter((p) => legal.includes(p.to)).map((n) => (
+              <li key={n.to}><Link to={n.to} viewTransition>{n.label}</Link></li>
+            ))}
+          </ul>
+        </div>
       </div>
     </footer>
   )

@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocation, useSearchParams } from 'react-router'
-import { Search } from 'lucide-react'
+import { Search, SlidersHorizontal } from 'lucide-react'
 import { ProductGrid } from './ProductGrid.jsx'
 import { coloursOf, filterProducts, PRICE_RANGES, priceOf, sizesOf, SORTS } from '../lib/catalogue.js'
 
 const FILTERS = ['q', 'size', 'colour', 'price', 'sort']
 
-function Choice({ label, value, onChange, any, options }) {
+function Choice({ label, value, onChange, any, options, className = '' }) {
   return (
-    <label className="choice">
+    <label className={`choice ${className}`}>
       <span>{label}</span>
       <select value={value} onChange={(e) => onChange(e.target.value)}>
         {any && <option value="">{any}</option>}
@@ -29,6 +29,7 @@ export default function ProductBrowser({ products, categories }) {
   const [params, setParams] = useSearchParams()
   const { hash, key } = useLocation()
   const search = useRef(null)
+  const [open, setOpen] = useState(false)
   const value = (name) => params.get(name) ?? ''
 
   useEffect(() => {
@@ -83,7 +84,8 @@ export default function ProductBrowser({ products, categories }) {
     ...Object.fromEntries(FILTERS.map((name) => [name, value(name)])),
     q: text,
   })
-  const filtered = text !== '' || ['size', 'colour', 'price'].some(value)
+  const chosen = ['size', 'colour', 'price'].filter(value).length
+  const filtered = text !== '' || chosen > 0
 
   return (
     <div className="browser">
@@ -100,16 +102,23 @@ export default function ProductBrowser({ products, categories }) {
             onChange={(e) => setText(e.target.value)}
           />
         </label>
-        {sizes.length > 1 && (
-          <Choice label="Size" any="Any size" value={value('size')} onChange={(v) => set('size', v)} options={asOptions(sizes)} />
+        {(sizes.length > 1 || colours.length > 1 || priced) && (
+          <button type="button" className="btn btn--line browser__toggle" aria-expanded={open} aria-controls="filters" onClick={() => setOpen(!open)}>
+            <SlidersHorizontal size={18} aria-hidden="true" /> Filters{chosen > 0 && ` (${chosen})`}
+          </button>
         )}
-        {colours.length > 1 && (
-          <Choice label="Colour" any="Any colour" value={value('colour')} onChange={(v) => set('colour', v)} options={asOptions(colours)} />
-        )}
-        {priced && (
-          <Choice label="Price" any="Any price" value={value('price')} onChange={(v) => set('price', v)} options={PRICE_RANGES} />
-        )}
-        <Choice label="Sort by" value={value('sort') || 'new'} onChange={(v) => set('sort', v === 'new' ? '' : v)} options={SORTS} />
+        <div id="filters" className={`browser__filters ${open ? 'is-open' : ''}`}>
+          {sizes.length > 1 && (
+            <Choice label="Size" any="Any size" value={value('size')} onChange={(v) => set('size', v)} options={asOptions(sizes)} />
+          )}
+          {colours.length > 1 && (
+            <Choice label="Colour" any="Any colour" value={value('colour')} onChange={(v) => set('colour', v)} options={asOptions(colours)} />
+          )}
+          {priced && (
+            <Choice label="Price" any="Any price" value={value('price')} onChange={(v) => set('price', v)} options={PRICE_RANGES} />
+          )}
+        </div>
+        <Choice className="choice--sort" label="Sort by" value={value('sort') || 'new'} onChange={(v) => set('sort', v === 'new' ? '' : v)} options={SORTS} />
       </div>
 
       <p className="browser__count">

@@ -6,7 +6,7 @@ const ICONS = [Gem, Scissors, Snowflake, MessagesSquare]
 export default function WhyUs() {
   return (
     <section className="section" id="why">
-      <div className="container">
+      <div className="container why-panel">
         <h2>Why shop with us</h2>
         <ul className="why">
           {WHY.map((w, i) => {

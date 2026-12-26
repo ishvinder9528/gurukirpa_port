@@ -1,6 +1,6 @@
 # Progress
 
-**Now:** phases 1 to 5 are done, the site has a second redesign, and phase 6 is built except the final launch steps. All committed on the `ecommerce` branch; not pushed or deployed.
+**Now:** phases 1 to 5 are done, the site has a second redesign, and phase 6 is built except the final launch steps. All committed on `main` and `ecommerce` on this computer; not pushed or deployed.
 **Next:** the owner fixes the items below, then approves going live.
 **Waiting on the owner:** run `0005_fewer_emails.sql` (without it, the delivered email is not sent); restart the local site and place a test order (Google login, emails, admin steps); say if the alert test email arrived; confirm the ₹1 delivery charge for Uttar Pradesh is only for testing; copy the four new settings from `.env` to Netlify; replace the old Google client secret in `.env` too; say whether the first ₹1 order was deleted on purpose; real products, then `remove-test-products.sql`; approval to go live.
 
@@ -25,6 +25,13 @@
 - 26 Dec 2026: Meta's own Instagram token is parked. Use Behold instead (chosen after the owner asked for another free way).
 
 ## Log (newest first)
+
+### 26 Dec 2026: better phone layout
+- The owner asked for a better UI. Colours, fonts and arches are unchanged
+- Phones: bar at the bottom (Home, Shop, WhatsApp, Wishlist, Account); price and Add to cart stay on screen on product pages; swipe the banners; filters behind one button, so products show on the first screen
+- Everywhere: collections are photo cards with the name on the photo, "Why shop with us" is a dark panel, product pages say how delivery, pickup and payment work (from the settings), shorter footer
+- 63 tests and the build pass. Browser: new phone checks, categories, website editor, admin, login and ordering; axe clean, no sideways scrolling at 6 widths. Not tested on a real phone
+- Seen on the live data: the shop has no products again
 
 ### 26 Dec 2026: only three order emails, with a proper design
 - The owner asked for fewer emails. Customer: ordered, and delivered (or collected). Owner: new order. The payment, sent, ready, cancelled and refunded emails are gone, so the owner checks `/admin` for payment references

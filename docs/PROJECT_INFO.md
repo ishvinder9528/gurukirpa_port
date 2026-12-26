@@ -121,6 +121,8 @@ Recent Instagram posts also mention woollen Korean pants, woollen tops, Karachi-
 | `src/admin/VariantRows.jsx`, `PhotoPicker.jsx`, `Zones.jsx` | Parts of the product and settings pages |
 | `netlify/functions/instagram.js` | `/api/instagram`: 5 latest posts from Behold, or Instagram directly, or saved links if that fails. Behold answers are kept 6 hours (free limit: 1,200 requests a month) |
 | `netlify/functions/order-emails.js`, `netlify/lib/orderEmails.js` | `POST /api/order-emails`: sends the emails that are due; the three emails (new order to the owner; ordered and delivered to the customer) (tested in `tests/orderEmails.test.js`) |
+| `src/components/TabBar.jsx`, `BuyBar.jsx` | Phones only: shortcuts, and price with Add to cart, at the bottom of the screen |
+| `src/components/BuyingFacts.jsx` | Delivery, pickup and payment lines on product pages, from the settings |
 | `src/lib/orderEmails.js` | Calls it after an order or an admin step |
 | `netlify/functions/instagram-refresh.js` | Weekly token renewal |
 | `netlify/functions/housekeeping.js` | Hourly: cancels expired unpaid orders, retries emails, keeps Supabase awake |

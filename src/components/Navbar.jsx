@@ -2,12 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink } from 'react-router'
 import { Heart, Menu, MessageCircle, Search, ShoppingBag, User, X } from 'lucide-react'
 import Logo from './Logo.jsx'
-import { NAV, waLink } from '../data.js'
+import { NAV, WHATSAPP } from '../data.js'
 import { useUser } from '../lib/auth.js'
 import { showCart, useCart } from '../lib/cart.js'
 import { useWishlist } from '../lib/wishlist.js'
-
-const WHATSAPP = waLink('Hello GuruKirpa Collection, I would like to enquire.')
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)

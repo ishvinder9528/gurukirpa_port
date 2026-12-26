@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import SitePhoto from './SitePhoto.jsx'
@@ -15,6 +15,11 @@ export default function Hero() {
   // A banner may still point to a category that was hidden or removed.
   const open = [...categories.map((c) => `/shop/${c.slug}`), ...groups.map((g) => `/shop?group=${g.id}`)]
   const link = /^\/shop[/?]/.test(slide.link) && !open.includes(slide.link) ? '/shop' : slide.link
+  const startX = useRef(null)
+  const swipe = (e) => {
+    const by = e.changedTouches[0].clientX - startX.current
+    if (slides.length > 1 && Math.abs(by) > 48) move(by < 0 ? 1 : -1)
+  }
   const move = (by) => setIndex((at + by + slides.length) % slides.length)
 
   // The admin preview jumps to the banner being edited.
@@ -27,7 +32,7 @@ export default function Hero() {
   return (
     <section className="hero" aria-label="Highlights">
       <div className="container hero__inner">
-        <div className="hero__photos">
+        <div className="hero__photos" onTouchStart={(e) => (startX.current = e.touches[0].clientX)} onTouchEnd={swipe}>
           <div className="jharokha hero__main">
             <span className="arch">{ready && <SitePhoto key={slide.image} path={slide.image} eager fetchpriority="high" />}</span>
           </div>
