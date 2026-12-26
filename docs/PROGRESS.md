@@ -1,8 +1,8 @@
 # Progress
 
-**Now:** phases 1 to 5 are done, the site has a second redesign, and phase 6 is built except the final launch steps. All committed on `main` and `ecommerce` on this computer; not pushed or deployed.
+**Now:** phases 1 to 5 are done, the site has a second redesign, and phase 6 is built except the final launch steps. **The store is live:** the owner pushed it to `main` on 26 Dec 2026 at 20:07. The phone layout commit is on local `main` and not pushed yet.
 **Next:** the owner fixes the items below, then approves going live.
-**Waiting on the owner:** run `0005_fewer_emails.sql` (without it, the delivered email is not sent); restart the local site and place a test order (Google login, emails, admin steps); say if the alert test email arrived; confirm the ₹1 delivery charge for Uttar Pradesh is only for testing; copy the four new settings from `.env` to Netlify; replace the old Google client secret in `.env` too; say whether the first ₹1 order was deleted on purpose; real products, then `remove-test-products.sql`; approval to go live.
+**Waiting on the owner:** run `0005_fewer_emails.sql` (without it, the delivered email is not sent); restart the local site and place a test order (Google login, emails, admin steps); say if the alert test email arrived; confirm the ₹1 delivery charge for Uttar Pradesh is only for testing; copy the four new settings from `.env` to Netlify; replace the old Google client secret in `.env` too; say whether the first ₹1 order was deleted on purpose; real products, then `remove-test-products.sql`.
 
 | Phase | Status |
 |---|---|
@@ -12,7 +12,7 @@
 | 3. Shop | Done, no real products yet |
 | 4. Ordering | Done; opens when a UPI ID and delivery charges are set |
 | 5. Admin | Done; the owner has signed in and added a product |
-| 6. Polish and launch | Built and tested locally; launch not approved yet |
+| 6. Polish and launch | Built and tested locally; live since 26 Dec 2026 |
 
 ## Decisions made
 
@@ -25,6 +25,11 @@
 - 26 Dec 2026: Meta's own Instagram token is parked. Use Behold instead (chosen after the owner asked for another free way).
 
 ## Log (newest first)
+
+### 26 Dec 2026: the store went live
+- The owner merged `ecommerce` into `main` and pushed. gurukirpa.store shows the store, and `/api/instagram` there uses Behold
+- Checked live, read only: main pages open, category link previews and the sitemap work. No products, so nobody can order yet
+- Not checked live: Google login, a real order, order emails, the hourly job
 
 ### 26 Dec 2026: better phone layout
 - The owner asked for a better UI. Colours, fonts and arches are unchanged
